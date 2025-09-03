@@ -36,12 +36,13 @@ use App\Http\Controllers\EventController;
 
 
 
-
 // Event Route
 Route::get('event',function(){
     return view('events');
 });
-
+Route::get('newEvent',function(){
+    return view('eventNew');
+});
 // Event Checkout route - requires login
 Route::get('/event-checkout', [EventController::class, 'index'])
     ->name('event.checkout')

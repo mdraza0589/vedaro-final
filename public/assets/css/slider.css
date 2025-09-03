@@ -1,0 +1,353 @@
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.slider {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.6s;
+    will-change: transform;
+    padding: 0 80px;
+    box-sizing: content-box;
+    height: 100%;
+    align-items: center;
+}
+
+.slide {
+    flex: 0 0 600px;
+    height: 300px;
+    width: 600px;
+    background-color: #0e2218;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    opacity: 0.7;
+    transform: scale(0.9);
+    transition: transform 0.5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.slide img {
+    width: 600px;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.slide:hover img {
+    transform: scale(1.05);
+}
+
+.slide-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    padding: 20px 15px 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.slide.active .slide-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pagination {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    z-index: 10;
+    margin-top: 30px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #b3c0b5;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background-color: #0e2218;
+    transform: scale(1.3);
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(14, 34, 24, 0.85);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+.arrow.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.arrow:hover {
+    background-color: rgba(14, 34, 24, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.arrow-left {
+    left: 15px;
+}
+
+.arrow-right {
+    right: 15px;
+}
+
+.arrow::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-top: 3px solid #f2efde;
+    border-right: 3px solid #f2efde;
+    display: block;
+}
+
+.arrow-left::after {
+    transform: rotate(-135deg);
+    margin-left: 4px;
+}
+
+.arrow-right::after {
+    transform: rotate(45deg);
+    margin-right: 4px;
+}
+
+.slide-counter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(14, 34, 24, 0.8);
+    color: #f2efde;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10;
+}
+
+.slider-decoration {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(14, 34, 24, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -80px;
+    right: -80px;
+    z-index: 0;
+}
+
+.slider-decoration-2 {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, rgba(179, 192, 181, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    bottom: -60px;
+    left: -60px;
+    z-index: 0;
+}
+
+.instructions {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #0e2218;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .slide {
+        flex: 0 0 450px;
+        height: 225px;
+        width: 450px;
+    }
+
+    .slide img {
+        width: 450px;
+    }
+
+    .arrow {
+        width: 35px;
+        height: 35px;
+    }
+
+    .arrow::after {
+        width: 10px;
+        height: 10px;
+    }
+
+    .slider-decoration {
+        width: 120px;
+        height: 120px;
+        top: -50px;
+        right: -50px;
+    }
+
+    .slider-decoration-2 {
+        width: 80px;
+        height: 80px;
+        bottom: -30px;
+        left: -30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .slider-container {
+        height: 280px;
+    }
+
+    .slide {
+        flex: 0 0 350px;
+        height: 175px;
+        width: 350px;
+    }
+
+    .slide img {
+        width: 350px;
+    }
+
+    .arrow {
+        width: 30px;
+        height: 30px;
+    }
+
+    .arrow::after {
+        width: 8px;
+        height: 8px;
+    }
+
+    .slide-title {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .slide-counter {
+        top: 10px;
+        right: 10px;
+        padding: 4px 10px;
+        font-size: 10px;
+    }
+
+    .slider-decoration {
+        width: 80px;
+        height: 80px;
+        top: -40px;
+        right: -40px;
+    }
+
+    .slider-decoration-2 {
+        width: 60px;
+        height: 60px;
+        bottom: -20px;
+        left: -20px;
+    }
+
+    .instructions {
+        bottom: 10px;
+        left: 10px;
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-container {
+        height: 200px;
+    }
+
+    .slide {
+        flex: 0 0 250px;
+        height: 125px;
+        width: 250px;
+    }
+
+    .slide img {
+        width: 250px;
+    }
+
+    .arrow {
+        width: 25px;
+        height: 25px;
+    }
+
+    .arrow::after {
+        width: 6px;
+        height: 6px;
+    }
+
+    .slide-title {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .slide-counter {
+        top: 8px;
+        right: 8px;
+        padding: 3px 8px;
+        font-size: 9px;
+    }
+
+    .slider-decoration {
+        width: 50px;
+        height: 50px;
+        top: -30px;
+        right: -30px;
+    }
+
+    .slider-decoration-2 {
+        width: 40px;
+        height: 40px;
+        bottom: -15px;
+        left: -15px;
+    }
+
+    .instructions {
+        bottom: 8px;
+        left: 8px;
+        font-size: 7px;
+    }
+}

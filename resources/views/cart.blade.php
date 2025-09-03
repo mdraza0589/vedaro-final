@@ -121,6 +121,201 @@
 
 </style>
 
+
+
+
+<!-- Cart Page -->
+<div class="container my-5">
+  <h3 class="mb-4">My Cart</h3>
+  <div class="row1">
+    <!-- Cart Items -->
+     <div style="display:flex;flex-direction:column;">
+         <div>
+             <div class="cardItem mb-3 p-3 shadow-sm">
+                 <div class="d-flex align-items-center justify-content-between">
+          <!-- Product Info -->
+          <div class="d-flex align-items-center">
+                <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" class="rounded me-3" alt="product" style="width:200px;height:200px" />
+                <div>
+              <h6 class="mb-1">Enticing petit drop earing</h6>
+              <p class="mb-1 fw-bold">₹44,112.11</p>
+              <small class="text-muted">₹54,112.11</small>
+              
+              <div class="input-group input-group-sm me-2" style="width: 80px; margin-top:10px; ">
+                  <button class="btn btn-outline-secondary" type="button">-</button>
+                  <input type="text" class="form-control text-center bg-transparent" value="1">
+                  <button class="btn btn-outline-secondary" style="background-color: #1a3c2d; color:white ;" type="button">+</button>
+                </div>
+                
+            </div>
+          </div>
+
+          <!-- Quantity + Remove -->
+          <div class="d-flex align-items-center">
+  <div class="input-group input-group-sm me-2" style="width: 120px;">
+    
+
+  </div>
+  <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+</div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+    <div class="cardItem mb-3 p-3 shadow-sm">
+        <div class="d-flex align-items-center justify-content-between">
+            <!-- Product Info -->
+            <div class="d-flex align-items-center">
+                <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" class="rounded me-3" alt="product" style="width:200px;height:200px" />
+                <div>
+              <h6 class="mb-1">Enticing petit drop earing</h6>
+              <p class="mb-1 fw-bold">₹44,112.11</p>
+              <small class="text-muted">₹54,112.11</small>
+              
+              <div class="input-group input-group-sm me-2" style="width: 80px; margin-top:10px; ">
+                  <button class="btn btn-outline-secondary" type="button">-</button>
+                  <input type="text" class="form-control text-center bg-transparent" value="1">
+                  <button class="btn btn-outline-secondary" style="background-color: #1a3c2d; color:white ;" type="button">+</button>
+                </div>
+                
+            </div>
+          </div>
+
+          <!-- Quantity + Remove -->
+          <div class="d-flex align-items-center">
+            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+
+<!-- Order Summary -->
+    <div class="col-lg-4">
+      <div class="cardItem p-3 shadow-sm">
+        <h6 class="mb-3">Order Summary:</h6>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Enticing petit drop earing</span>
+          <span>₹44,112.11</span>
+        </div>
+        <div class="d-flex justify-content-between border-top pt-2 fw-bold">
+          <span>Estimated total:</span>
+          <span>₹44,112.11</span>
+        </div>
+        <div class="form-check mt-3">
+          <input class="form-check-input" type="checkbox" id="giftWrap">
+          <label class="form-check-label small" for="giftWrap">
+            add a Gift Wrap (+₹150 for gift wrap)
+          </label>
+        </div>
+        <button class="btn btn-success w-100 mt-3">
+          <i class="fas fa-lock"></i> Checkout Securely
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="mt-5">
+    <h5 class="mb-3">Don’t Miss Out</h5>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="cardItem p-2 shadow-sm text-center">
+          <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
+          <p class="mb-1 small">Enticing petit drop earing</p>
+          <p class="fw-bold small">₹44,112.11</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="cardItem p-2 shadow-sm text-center">
+          <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
+          <p class="mb-1 small">Enticing petit drop earing</p>
+          <p class="fw-bold small">₹44,112.11</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="cardItem p-2 shadow-sm text-center">
+          <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
+          <p class="mb-1 small">Enticing petit drop earing</p>
+          <p class="fw-bold small">₹44,112.11</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="cardItem p-2 shadow-sm text-center">
+          <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
+          <p class="mb-1 small">Enticing petit drop earing</p>
+          <p class="fw-bold small">₹44,112.11</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Extra Styling -->
+<style>
+.row1{
+    display:flex;
+    justify-content: space-evenly;
+    
+}
+  .cardItem {
+    border-radius: 12px;
+  }
+  .btn-success {
+    background: #1a3c2d;
+    border: none;
+  }
+  .btn-success:hover {
+    background: #10251b;
+  }
+</style>
+
+<!-- JS: Gift Wrap price update -->
+<script>
+  const giftWrap = document.getElementById('giftWrap');
+  const totalEl = document.querySelector('.fw-bold span:last-child');
+
+  giftWrap.addEventListener('change', function () {
+    let basePrice = 44112.11;
+    let total = basePrice + (this.checked ? 150 : 0);
+    totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- <div class="sect_head">
     <h3>Cart</h3>
 </div> -->
