@@ -1,3 +1,11 @@
+	@font-face {
+		font-family: "MyCustomFont";
+		src: url("../fonts/myfont.ttf") format("truetype");
+		font-weight: normal;
+		font-style: normal;
+
+	}
+	
 	.review-container2 {
 	display: none;
 	animation: fadeIn 0.3s ease-in-out;
@@ -330,9 +338,6 @@
 	.product_details_section{
 	padding-top: 20px;
 	}
-	.card-wrapper{
-	/* max-width: 90%; */
-	}
 	.color-swatch {
 	display: inline-block;
 	width: 34px;
@@ -419,7 +424,7 @@
 	justify-content: center;
 	width: 50%;
 	height: 45px;
-	font-family: inherit;
+		font-family: "MyCustomFont", sans-serif;
 	font-size: 15px;
 	font-weight: 500;
 	letter-spacing: 1px;
@@ -593,7 +598,7 @@
 }
 
 .features-section .feature-label {
-  font-family: 'Inter', 'Arial', sans-serif;
+	font-family: "MyCustomFont", sans-serif;
   font-weight: 600;
   font-size: 1.05rem;
   color: #222;
@@ -714,7 +719,6 @@
 	background: linear-gradient(to right, #4d4d4d 0%, #fff8b5 10%, #4d4d4d 20%);
 	background-size: 300% auto;
 	background-position: 0;
-	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	animation: shine 3s linear infinite;
 	transition: all 0.3s ease;

@@ -143,7 +143,8 @@
        body {
         /*background: linear-gradient(to bottom right, #f0f4f8, #dbeafe);*/
             /*background-color: #ebddcc;*/
-        font-family: 'Segoe UI', sans-serif;
+            font-family: "MyCustomFont", sans-serif;
+
     }
 
     .checkout-banner {

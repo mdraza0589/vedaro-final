@@ -3,201 +3,160 @@
 @section('title', 'Cart')
 
 @section('content')
+
 <style>
-    .table_header{
-        border-bottom: 1px solid #ddd;
-        border-top: 1px solid #ddd;
-        padding: 10px 0;
-        margin: 20px 0;
-        color: #333;
-    }
-    table{
-        box-shadow: none !important;
-    }
-    tbody, td, tfoot, th, thead, tr{
-        border: none !important;
-    }
-    thead{
-        /*display: none !important;*/
-    }
-    body{
-        background: #FCFAF6;
-    }
-    .cart-page-one{
-        margin-top:100px;
-    }
-    	#success-message{
-		display: none;
-    font-weight: 500;
-    position: fixed;
-    padding: 5px 19px;
-    color: #fff;
-    background: #8BC34A;
-    border-radius: 5px;
-	z-index: 1;
-	bottom: 25px;
-	right: 25px;
-	}
-	.remove-item{
-	        border: 1px solid #ff0000c4;
-    padding: 3px 6px;
-    background: transparent;
-    color: #ff0000a1;
-    border-radius: 50px;
-    cursor: pointer;
-	}
+.row1 {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
 
-    .free_gift {
-        font-size: 22px;
-        color: #ff6600; /* Orange color for a celebratory look */
-        text-align: center;
-        display: inline-block;
-        border-radius: 5px;
-        animation: congrats-animation 2s ease-in-out infinite, bounce 1.5s ease-in-out infinite;
-    }
-    .proceed ,  .coupon{
-        background: #2D3748;
-        transition: all .5s ease-in-out;
-        
-    }
-    .proceed:hover ,  .coupon:hover{
-        background: #6B46C1;
-    }
-    .product-info img {
-        height: 120px;
-    }
-    thead{
-    color:#928e8e;
-    }
+/* Left side */
+.left-side {
+  flex: 1 1 30%;
+  min-width: 300px;
+}
+
+/* Right side */
+.right-side {
+  flex: 1 1 30%;
+  min-width: 280px;
+}
+
+/* Product image */
+.product-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* Recommendations grid */
+.recommend-section .row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px; /* also reduce gap if needed */
+}
+
+.box-item{
+    width:100%;
+}
+
+.cardItem {
+  border: 2px solid #ccc;   
+  border-radius: 8px;      
+  background-color:transparent;  
+  padding:20px;
+  margin: 20px 0;
+}
 
 
-    /* Congrats Animation - Initial Bounce */
-    @keyframes congrats-animation {
-        0% {
-            transform: translateY(0);
-            color: #ff6600;
-            text-shadow: none;
-        }
-        25% {
-            transform: translateY(-10px);
-            color: #ff3366;
-            text-shadow: 0 0 10px rgba(255, 51, 102, 0.7);
-        }
-        50% {
-            transform: translateY(0);
-            color: #33cc33;
-            text-shadow: 0 0 15px rgba(51, 204, 51, 0.7);
-        }
-        75% {
-            transform: translateY(-10px);
-            color: #ff3366;
-            text-shadow: 0 0 10px rgba(255, 51, 102, 0.7);
-        }
-        100% {
-            transform: translateY(0);
-            color: #ff6600;
-            text-shadow: none;
-        }
-    }
 
-    /* Bounce Animation - Enhances Celebration Effect */
-    @keyframes bounce {
-        0% {
-            transform: translateY(0);
-        }
-        25% {
-            transform: translateY(-10px);
-        }
-        50% {
-            transform: translateY(0);
-        }
-        75% {
-            transform: translateY(-10px);
-        }
-        100% {
-            transform: translateY(0);
-        }
+
+/* Mobile responsive */
+@media (max-width: 992px) {
+  .row1 {
+    flex-direction: column;
+  }
+  .left-side,
+  .right-side {
+    flex: 1 1 100%;
+  }
+}
+
+
+@media (max-width: 1000px) {
+    .recommend-section .row {
+        grid-template-columns: repeat(4, 1fr);
+        /* On smaller screens: 2 columns */
     }
+}
+@media (max-width: 768px) {
+    .recommend-section .row {
+        grid-template-columns: repeat(3, 1fr);
+        /* On smaller screens: 2 columns */
+    }
+}
+
+
+@media (max-width: 500px) {
+    .recommend-section .row {
+        grid-template-columns: repeat(2, 1fr);
+        /* On smaller screens: 2 columns */
+    }
+}
 
 </style>
 
 
-
-
-<!-- Cart Page -->
 <div class="container my-5">
   <h3 class="mb-4">My Cart</h3>
+
   <div class="row1">
-    <!-- Cart Items -->
-     <div style="display:flex;flex-direction:column;">
-         <div>
-             <div class="cardItem mb-3 p-3 shadow-sm">
-                 <div class="d-flex align-items-center justify-content-between">
-          <!-- Product Info -->
-          <div class="d-flex align-items-center">
-                <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" class="rounded me-3" alt="product" style="width:200px;height:200px" />
-                <div>
+    <!-- LEFT SIDE -->
+    <div class="left-side">
+
+      <!-- Cart Items -->
+      <div class="cardItem">
+        <div class="d-flex align-items-center justify-content-between flex-wrap">
+          <div class="d-flex align-items-center flex-wrap">
+            <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" class="rounded me-3 product-img" alt="product"/>
+            <div>
               <h6 class="mb-1">Enticing petit drop earing</h6>
               <p class="mb-1 fw-bold">₹44,112.11</p>
               <small class="text-muted">₹54,112.11</small>
-              
-              <div class="input-group input-group-sm me-2" style="width: 80px; margin-top:10px; ">
-                  <button class="btn btn-outline-secondary" type="button">-</button>
-                  <input type="text" class="form-control text-center bg-transparent" value="1">
-                  <button class="btn btn-outline-secondary" style="background-color: #1a3c2d; color:white ;" type="button">+</button>
-                </div>
-                
+              <div class="input-group input-group-sm me-2 mt-2" style="width: 80px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center bg-transparent" value="1">
+                <button class="btn btn-outline-secondary" style="background-color: #1a3c2d; color:white;" type="button">+</button>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="gift1">
+                <label class="form-check-label small" for="gift1">
+                  Add a Gift Wrap and a message (+₹150)
+                </label>
+              </div>
             </div>
           </div>
-
-          <!-- Quantity + Remove -->
-          <div class="d-flex align-items-center">
-  <div class="input-group input-group-sm me-2" style="width: 120px;">
-    
-
-  </div>
-  <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-</div>
+          <button class="btn btn-sm btn-outline-danger mt-2 mt-md-0"><i class="fas fa-trash"></i></button>
         </div>
-    </div>
-</div>
+      </div>
 
-
-<div>
-    <div class="cardItem mb-3 p-3 shadow-sm">
-        <div class="d-flex align-items-center justify-content-between">
-            <!-- Product Info -->
-            <div class="d-flex align-items-center">
-                <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" class="rounded me-3" alt="product" style="width:200px;height:200px" />
-                <div>
+      <!-- Another Cart Item -->
+      <div class="cardItem">
+        <div class="d-flex align-items-center justify-content-between flex-wrap">
+          <div class="d-flex align-items-center flex-wrap">
+            <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" class="rounded me-3 product-img" alt="product"/>
+            <div>
               <h6 class="mb-1">Enticing petit drop earing</h6>
               <p class="mb-1 fw-bold">₹44,112.11</p>
               <small class="text-muted">₹54,112.11</small>
-              
-              <div class="input-group input-group-sm me-2" style="width: 80px; margin-top:10px; ">
-                  <button class="btn btn-outline-secondary" type="button">-</button>
-                  <input type="text" class="form-control text-center bg-transparent" value="1">
-                  <button class="btn btn-outline-secondary" style="background-color: #1a3c2d; color:white ;" type="button">+</button>
-                </div>
-                
+              <div class="input-group input-group-sm me-2 mt-2" style="width: 80px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center bg-transparent" value="1">
+                <button class="btn btn-outline-secondary" style="background-color: #1a3c2d; color:white;" type="button">+</button>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="gift2">
+                <label class="form-check-label small" for="gift2">
+                  Add a Gift Wrap and a message (+₹150)
+                </label>
+              </div>
             </div>
           </div>
-
-          <!-- Quantity + Remove -->
-          <div class="d-flex align-items-center">
-            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-            </div>
+          <button class="btn btn-sm btn-outline-danger mt-2 mt-md-0"><i class="fas fa-trash"></i></button>
         </div>
+      </div>
     </div>
-    </div>
-</div>
 
-
-
-<!-- Order Summary -->
-    <div class="col-lg-4">
-      <div class="cardItem p-3 shadow-sm">
+    <!-- RIGHT SIDE (Order Summary) -->
+    <div class="right-side">
+      <div class="cardItem">
         <h6 class="mb-3">Order Summary:</h6>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Enticing petit drop earing</span>
+          <span>₹44,112.11</span>
+        </div>
         <div class="d-flex justify-content-between mb-2">
           <span>Enticing petit drop earing</span>
           <span>₹44,112.11</span>
@@ -209,7 +168,7 @@
         <div class="form-check mt-3">
           <input class="form-check-input" type="checkbox" id="giftWrap">
           <label class="form-check-label small" for="giftWrap">
-            add a Gift Wrap (+₹150 for gift wrap)
+            Add a Gift Wrap (+₹150)
           </label>
         </div>
         <button class="btn btn-success w-100 mt-3">
@@ -219,33 +178,33 @@
     </div>
   </div>
 
-  <!-- Recommendations -->
-  <div class="mt-5">
+  <!-- Recommendations OUTSIDE row1 (below on mobile) -->
+  <div class="recommend-section mt-5">
     <h5 class="mb-3">Don’t Miss Out</h5>
     <div class="row g-3">
-      <div class="col-6 col-md-3">
-        <div class="cardItem p-2 shadow-sm text-center">
+      <div class="col-6 col-md-3 box-item">
+        <div class="small-card">
           <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
           <p class="mb-1 small">Enticing petit drop earing</p>
           <p class="fw-bold small">₹44,112.11</p>
         </div>
       </div>
-      <div class="col-6 col-md-3">
-        <div class="cardItem p-2 shadow-sm text-center">
+      <div class="col-6 col-md-3 box-item">
+        <div class="small-card">
           <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
           <p class="mb-1 small">Enticing petit drop earing</p>
           <p class="fw-bold small">₹44,112.11</p>
         </div>
       </div>
-      <div class="col-6 col-md-3">
-        <div class="cardItem p-2 shadow-sm text-center">
+      <div class="col-6 col-md-3 box-item">
+        <div class="small-card">
           <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
           <p class="mb-1 small">Enticing petit drop earing</p>
           <p class="fw-bold small">₹44,112.11</p>
         </div>
       </div>
-      <div class="col-6 col-md-3">
-        <div class="cardItem p-2 shadow-sm text-center">
+      <div class="col-6 col-md-3 box-item">
+        <div class="small-card">
           <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" class="card-img-top rounded mb-2" alt="">
           <p class="mb-1 small">Enticing petit drop earing</p>
           <p class="fw-bold small">₹44,112.11</p>
@@ -254,38 +213,6 @@
     </div>
   </div>
 </div>
-
-<!-- Extra Styling -->
-<style>
-.row1{
-    display:flex;
-    justify-content: space-evenly;
-    
-}
-  .cardItem {
-    border-radius: 12px;
-  }
-  .btn-success {
-    background: #1a3c2d;
-    border: none;
-  }
-  .btn-success:hover {
-    background: #10251b;
-  }
-</style>
-
-<!-- JS: Gift Wrap price update -->
-<script>
-  const giftWrap = document.getElementById('giftWrap');
-  const totalEl = document.querySelector('.fw-bold span:last-child');
-
-  giftWrap.addEventListener('change', function () {
-    let basePrice = 44112.11;
-    let total = basePrice + (this.checked ? 150 : 0);
-    totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
-  });
-</script>
-
 
 
 

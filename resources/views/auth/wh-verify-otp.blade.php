@@ -8,13 +8,19 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
   <style>
+    @font-face {
+					font-family: "MyCustomFont";
+					src: url("{{ asset('fonts/myfont.ttf') }}") format("truetype");
+					font-weight: normal;
+					font-style: normal;
+					}
     body {
       background-color: #f7e9d9;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      font-family: 'Segoe UI', sans-serif;
+      font-family: "MyCustomFont", sans-serif;
     }
     .login-card {
       background-color: white;

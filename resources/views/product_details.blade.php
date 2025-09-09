@@ -333,11 +333,9 @@
 
     /* Reviews Section */
     .reviews-section {
-      background: #f4efe3;
       padding: 40px 20px;
       margin: 40px 0;
       border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     }
 
     .reviews-container {

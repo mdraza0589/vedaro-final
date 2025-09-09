@@ -81,7 +81,7 @@ img {
     <div class="container">
         <div class="row align-items-center">
             <div class="col-12 col-md-6 text-center  mb-4 mb-md-0">
-                <h2 class="founder h2 mb-3 " style="    font-size: 50px; font-family:Syne, sans-serif;">Meet our Founder,<br>Bhavya Garodia</h2>
+                <h2 class="founder h2 mb-3 " style="    font-size: 50px;">Meet our Founder,<br>Bhavya Garodia</h2>
                 <div class="lead" style="font-size:16px">
                     <p>Vedaro was founded by Bhavya Garodia, a young visionary from Rajasthan with an old soul and a deep reverence for timeless beauty.</p>
                     <p>

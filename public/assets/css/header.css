@@ -1,3 +1,12 @@
+/* #0f2a1d -dark ...... #f2ecdd - light */
+@font-face {
+	font-family: "MyCustomFont";
+	src: url("../fonts/myfont.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+
+}
+
 :root {
 	--green: #0f2a1d;
 	--accent: #f4c542;
@@ -11,8 +20,12 @@
 }
 
 .main-header {
-	padding: 12px 18px;
+	padding: 12px 80px;
 	background: var(--green);
+	height: 164px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
 }
 
 .navbar-brand {
@@ -88,7 +101,7 @@
 /* SEARCH BAR (desktop) */
 .search-bar {
 	flex: 1;
-	max-width: 650px;
+	max-width: 455px;
 	position: relative;
 }
 
@@ -96,12 +109,12 @@
 	width: 100%;
 	padding: 10px 14px 10px 44px;
 	/* left space for icon */
-	border-radius: 28px;
-	border: 1.6px solid rgba(255, 255, 255, 0.22);
+	border-radius: 14px;
+	border: 2px solid #f2ecdd;
 	background: transparent;
-	color: #eaf3ea;
+	color: #f2ecdd;
 	outline: none;
-	font-size: 15px;
+	font-size: 18px;
 	box-sizing: border-box;
 }
 
@@ -124,29 +137,27 @@
 .header-icons {
 	display: flex;
 	align-items: center;
-	gap: 16px;
 	color: #f4f4f4;
 }
 
 .header-icons i {
-	font-size: 18px;
+	font-size: 24px;
 	cursor: pointer;
-	color: rgba(255, 255, 255, 0.92);
+	color: #f2ecdd;
+	margin: 0 10px;
 }
 
 /* CATEGORIES (desktop) */
 .categories {
 	display: flex;
-	justify-content: center;
-	gap: 34px;
-	padding: 12px 18px;
-	background: var(--green);
-	font-size: 14px;
+	justify-content: space-between;
+	padding: 12px 0px;
+	font-size: 1.1rem;
 }
 
 .categories a {
 	text-decoration: none;
-	color: #cfcfcf;
+	color: #f2ecdd;
 	display: flex;
 	gap: 8px;
 	align-items: center;
@@ -258,7 +269,6 @@ body.no-scroll {
 .mobile-search-row {
 	display: none;
 	padding: 10px 14px 14px;
-	background: var(--green);
 	box-sizing: border-box;
 	border-top: 1px solid rgba(255, 255, 255, 0.02);
 	border-bottom: 1px solid rgba(255, 255, 255, 0.02);
@@ -308,7 +318,30 @@ body.no-scroll {
 	.navbar-desktop {
 		display: flex !important;
 	}
+
+
+
 }
 
+@media (max-width: 993px) {
+	.search-bar input {
+		padding: 2px 4px 2px 34px;
+		font-size: 14px;
+	}
 
+	.header__heading {
+		display: flex;
+		justify-content: space-between;
 
+	}
+
+	.main-header {
+		padding: 0px 30px;
+		height: 121px;
+		justify-content: space-evenly;
+	}
+
+	.carousel-slide img {
+		height: 144px;
+	}
+}

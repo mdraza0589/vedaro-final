@@ -1,3 +1,11 @@
+@font-face {
+    font-family: "MyCustomFont";
+    src: url("../fonts/myfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+
+}
+
 .about-section {
     max-width: 1100px;
     margin: 0 auto;

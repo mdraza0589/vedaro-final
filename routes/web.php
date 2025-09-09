@@ -43,6 +43,20 @@ Route::get('event',function(){
 Route::get('newEvent',function(){
     return view('eventNew');
 });
+Route::get('favorite',function(){
+    return view('favorite');
+});
+Route::get('login-new',function(){
+    return view('login-new');
+});
+Route::get('account',function(){
+    return view('account');
+});
+Route::get('paymentNew',function(){
+    return view('paymentPage');
+});
+
+
 // Event Checkout route - requires login
 Route::get('/event-checkout', [EventController::class, 'index'])
     ->name('event.checkout')
@@ -153,9 +167,9 @@ Route::get('/user-profile', function () {
     return view('user_profile');
 });
 
-Route::get('/about', function () {
-    return view('about');
-});
+// Route::get('/about', function () {
+//     return view('about');
+// });
 
 Route::get('/thanku', function () {
     return view('thanku');

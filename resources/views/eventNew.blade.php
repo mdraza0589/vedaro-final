@@ -1,17 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Best Out of Waste</title>
+@extends('layouts.main')
 
+@section('title', 'Limited Edition')
+
+@section('content')
   <link rel="stylesheet" href="{{ asset('/assets/css/event.css') }}">
-
-
-
-</head>
-<body>
-
 
 <!-- 1 section -->
 
@@ -60,6 +52,13 @@
         </div>
     </div>
     <p class="consultationFee">Get a consultation for just ₹1100 for a group of 11 people!</p>
+  </div>
+</section>
+
+
+<section class="event-img-container">
+  <div class="event-img">
+    <img src="{{ asset('assets/images/eventImg.png') }}" alt="logo">
   </div>
 </section>
 
@@ -190,9 +189,6 @@
 </section>
 
 
-
-
-
 <!-- 6 section -->
 
 
@@ -215,9 +211,6 @@
     </div>
   </div>
 </section>
-
-
-
 
 
 <!-- 7 section -->
@@ -257,8 +250,6 @@
     Note: The competition is not about the cost of the dress, but about creativity, devotion, and innovation using available resources!
   </p>
 </section>
-
-
 
 <!-- 8th section -->
 
@@ -362,11 +353,7 @@
   </div>
 </section>
 
-
-
-
 <!-- javascript -->
-
 
 
 <!-- 9th section -->
@@ -477,7 +464,5 @@ questions.forEach(q => {
     });
   </script>
 
+@endsection
 
-
-</body>
-</html>

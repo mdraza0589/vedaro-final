@@ -2,6 +2,8 @@
 
 @section('content')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+		<link rel="stylesheet" href="{{ asset('/assets/css/ourCollectionHome.css') }}">
+        <link rel="stylesheet" href="{{ asset('/assets/css/limitedEdition.css') }}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -27,78 +29,77 @@
 }
 </script>
 
-<div class="container-fluid px-4" style="padding-top: 20px;flex-direction: column;max-width: 1200px;">
+<div class="container-fluid-shop">
     <!-- Breadcrumb -->
     <div class="row">
-
-
-<!-- Sidebar -->
-        <!-- <aside class="col-md-3">
-            <div class="p-3 border rounded bg-light">
-                <h5 class="mb-4 text-uppercase text-center" style="font-weight: bold; color: #b08d57;">Jewellery Categories</h5>
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <a href="{{route('shop')}}" class="text-decoration-none text-dark">All Category Products</a>
-                        <span class="badge bg-warning text-dark rounded-pill">New</span>
-                    </li>
-                    @foreach($categories as $cat)
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <a href="{{ route('product.show', ['id' => $cat->id]) }}" class="text-decoration-none text-dark">
-                                {{ $cat->name }}
-                            </a>
-                            <span class="badge bg-warning text-dark rounded-pill">New</span>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </aside> -->
-
-
         <div class="col-12">
-            <h6 style="text-align:left; font-size:12px; margin-bottom:15px; color:#666; width: 1200px;">
+            <h6 class="breadcrumb-text">
                 Home > Product
             </h6>
         </div>
-
-
     </div>
+
+    <!-- Sidebar (commented out) -->
+    <!-- 
+    <aside class="col-md-3">
+        <div class="p-3 border rounded bg-light">
+            <h5 class="mb-4 text-uppercase text-center" style="font-weight: bold; color: #b08d57;">Jewellery Categories</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="{{route('shop')}}" class="text-decoration-none text-dark">All Category Products</a>
+                    <span class="badge bg-warning text-dark rounded-pill">New</span>
+                </li>
+                @foreach($categories as $cat)
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ route('product.show', ['id' => $cat->id]) }}" class="text-decoration-none text-dark">
+                            {{ $cat->name }}
+                        </a>
+                        <span class="badge bg-warning text-dark rounded-pill">New</span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </aside>
+    -->
 
     <!-- Banner -->
-    <div class="collection-banner mb-4" style="max-width:1200px;min-width: 100%;">
+    <div class="collection-banner mb-4">
         <img src="https://cdn.pixabay.com/photo/2015/10/01/15/14/beads-967179_1280.jpg" 
              alt="Collection Banner" 
-             style="width:100%; height:220px; object-fit:cover; border-radius:4px; border-radius:20px">
+             class="banner-img">
     </div>
 
-    <div style="width:1200px;text-aling:start; padding-left:20px">
-       <button class="sort-btn">
-    <div>Sort by</div>
-    <i class="fa-solid fa-sort" style="font-size:10px"></i>
-</button>
+    <!-- Sort Button -->
+    <div class="mb-3 text-start">
+        <button class="sort-btn">
+            <div>Sort by</div>
+            <i class="fa-solid fa-sort"></i>
+        </button>
     </div>
 
     <!-- Title -->
     <div class="row">
         <div class="col-12">
-            <h4 class="mb-4 text-uppercase" style="color:#b08d57; font-weight:bold;">
+            <h4 class="section-title">
                 @if(request('category'))
                     {{ $currentCategoryName ?? 'Selected Category' }} Products
-                @else
                 @endif
             </h4>
         </div>
     </div>
 
     <!-- Product Grid -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    <div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
         @forelse($products as $product)
-        <!-- <div class="col all-cards">
+
+        <!-- Old product card (commented out for reference) -->
+        <!--
+        <div class="col all-cards">
             <a href="{{ url('/product_details/' . urlencode($product->productName)) }}" class="text-decoration-none">
-                <div class="card h-100 border-0 shadow-sm position-relative " style="background: transparent;">
+                <div class="card h-100 border-0 shadow-sm position-relative">
                     <img src="{{ asset('storage/products/' . $product->image1) }}" 
                          alt="{{ $product->productName }}" 
-                         class="img-front" 
-                         style="height:220px; object-fit:cover; border-radius:4px 4px 0 0;">
+                         class="img-front">
 
                     <div class="card-body text-start">
                         <h6 class="card-title text-uppercase" style="color:#b08d57; font-size:14px;">
@@ -161,23 +162,26 @@
                     @endif
                 </div>
             </a>
-        </div> -->
-        <div class="card">
-
-
-    <div class="card-img-wrapper">
-      <img src="https://cdn.pixabay.com/photo/2024/12/29/03/43/bird-9297255_1280.jpg" alt="Product">
-      <span class="wishlist"><i class="fa-regular fa-heart"></i></span>
-    </div>
-    <h3>Aquilara</h3>
-    <div style="display:flex;justify-content:space-between;align-items:center">
-        <div style="display:flex;">
-            <span class="price">₹44,112/-</span>
-            <span class="old-price">₹54,112.11</span>
         </div>
-      <button class="add-to-cart">Add to cart</button>
-    </div>
-  </div>
+        -->
+
+        <!-- New responsive card -->
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-img-wrapper">
+                    <img src="{{ asset('storage/products/' . $product->image1) }}" alt="{{ $product->productName }}">
+                    <span class="wishlist"><i class="fa-regular fa-heart"></i></span>
+                </div>
+                <h3>{{ $product->name ?? 'Product' }}</h3>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span class="price">₹{{ number_format($product->price ?? 0, 2) }}/-</span>
+                        <span class="old-price">₹54,112.11</span>
+                    </div>
+                    <button class="add-to-cart">Add to cart</button>
+                </div>
+            </div>
+        </div>
 
         @empty
         <div class="col-12">
@@ -189,146 +193,139 @@
 
 <!-- Styling -->
 <style>
-@media (min-width: 768px) and (max-width: 950px) {
-  .all-cards { width: 300px !important; }
+.container-fluid-shop {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
 }
-.row{
-    justify-content: space-evenly;
-        margin-bottom: 20px;
-        width: 100%;
-        
+
+/* Breadcrumb */
+.breadcrumb-text {
+  text-align: left;
+  font-size: 12px;
+  margin-bottom: 15px;
+  color: #666;
 }
+
+/* Banner */
+.collection-banner .banner-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* Sort button */
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: #f4efe1;
+  border: 1px solid #2c3b32;
+  border-radius: 8px; 
+  color: #2c3b32; 
+  font-size: 14px;
+  font-family: "MyCustomFont", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.sort-btn i { font-size: 10px; }
+.sort-btn:hover { background-color: #e9e4d6; }
+
+/* Section Title */
+.section-title {
+  color: #b08d57;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* Cards */
+.card {
+  background-color: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+}
+.card img {
+  width: 100%;
+  height: 230px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+.card h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+  color: #2c3b32;
+  font-weight: 500;
+}
+
+/* Wishlist icon */
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e3efd39c;
+  border-radius: 50%;
+  padding: 8px;
+  font-size: 14px;
+  color: #444;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card-img-wrapper {
+  position: relative;
+}
+
+/* Timer */
 .timer-container {
-    width: 100%;
-    padding: 0.5rem;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
-    text-align: center;
-    display: grid;
-    position: absolute;
-    bottom: 8px;
-    z-index: 9;
-    border: none !important;
-    backdrop-filter: blur(20px);
+  width: 100%;
+  padding: 0.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+  display: grid;
+  position: absolute;
+  bottom: 8px;
+  z-index: 9;
+  border: none !important;
+  backdrop-filter: blur(20px);
 }
 .timer-part {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #ffffffad;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffffad;
 }
 .timer-value {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #6b46c1;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #6b46c1;
 }
 .timer-label {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    color: #b7791f;
-    letter-spacing: 0.05em;
-}
-.sort-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background-color: #f4efe1;
-    border: 1px solid #2c3b32;
-    border-radius: 8px; 
-    color: #2c3b32; 
-    font-size: 16px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: #b7791f;
+  letter-spacing: 0.05em;
 }
 
-.sort-btn i {
-    font-size: 8px;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card img { height: 180px; }
+  .card h3 { font-size: 14px; }
 }
-
-.sort-btn:hover {
-    background-color: #e9e4d6;
-}
-
- .card {
-    background-color:transparent;
-      width: 260px;
-      border-radius:0 !important;
-        border:none;
-    }
-
-    .card img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
-      height: 230px;
-    }
-
-    .wishlist {
-      position: absolute;
-    top: 10px;
-    right: 10px;
-    background: #e3efd39c;
-    border-radius: 50%;
-    padding: 8px;
-    font-size: 14px;
-    color: #444;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    width: 30px;
-    height: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    }
-
-    .card-img-wrapper {
-      position: relative;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      margin: 10px 0 5px;
-      color: #2c3b32;
-      font-weight: normal;
-    }
-
-    .price {
-      font-size: 14px;
-      font-weight: bold;
-      color: #2c3b32;
-    }
-
-    .old-price {
-      font-size: 11px;
-      color: #999;
-      text-decoration: line-through;
-      margin-left: 4px;
-    }
-
-    .add-to-cart {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 12px;
-      border: 1px solid #2c3b32;
-      border-radius: 8px;
-      background: transparent;
-      color: #2c3b32;
-      font-size: 12px;
-      cursor: pointer;
-      transition: 0.3s ease;
-    }
-
-    .add-to-cart:hover {
-      background: #2c3b32;
-      color: white;
-    }
 </style>
 
 <!-- Scripts -->
 <script>
-function updateCountdownTimers() {
+    function updateCountdownTimers() {
     const now = new Date().getTime();
     document.querySelectorAll('.timer-container').forEach(timerContainer => {
         const productId = timerContainer.id.replace('timer-', '');

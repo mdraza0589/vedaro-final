@@ -1,3 +1,36 @@
+@font-face {
+	font-family: "MyCustomFont";
+	src: url("../fonts/myfont.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+
+}
+
+.orderWhatsApp {
+	width: 172px;
+	height: 71px;
+	display: flex;
+	justify-content: space-between;
+	background-color: #1c2b1d;
+	color: #f2ecdd;
+	align-items: center;
+	border-radius: 10px;
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 1000;
+	padding: 10px;
+	cursor: pointer;
+}
+
+.orderWhatsApp .wIcon i {
+	font-size: 35px;
+}
+
+.wText {
+	text-align: center;
+}
+
 .object-cover {
 	object-fit: cover;
 }
@@ -474,12 +507,6 @@
 }
 
 
-.product-card {
-	border: 1px solid #BEA6BC !important;
-	text-align: center;
-	background-color: #fff;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
 
 .slick-dots li button::before {
 	color: #333;
@@ -1229,4 +1256,19 @@
 		background-repeat: no-repeat;
 		/* prevents tiling */
 	}
+
+	.orderWhatsApp {
+		width: 90px;
+		height: 33px;
+		padding: 10px;
+	}
+
+	.orderWhatsApp .wIcon i {
+		font-size: 15px;
+	}
+
+	.wText {
+		font-size: 8px;
+	}
 }
+

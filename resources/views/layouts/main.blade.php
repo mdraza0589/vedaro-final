@@ -57,6 +57,12 @@
 		
 		<style>
 		    /* Hide scrollbar but keep scroll */
+
+			*{
+				padding:0;
+				margin:0;
+				box-sizing:border-box;
+			}
                 ::-webkit-scrollbar {
                     display: none;
                 }
@@ -65,6 +71,21 @@
                     scrollbar-width: none; /* Firefox */
                     -ms-overflow-style: none; /* IE and Edge */
                 }
+
+
+				@font-face {
+					font-family: "MyCustomFont";
+					src: url("{{ asset('fonts/myfont.ttf') }}") format("truetype");
+					font-weight: normal;
+					font-style: normal;
+					}
+
+					body {
+						font-family: "MyCustomFont", sans-serif;
+						padding:0;
+						margin:0;
+					}
+
 
 		</style>
 		
@@ -105,7 +126,7 @@
 		
 		
 	</head>
-	<body style="background-color: #f2ecdd; font-family: 'Lowen Old Style', 'Inter', sans-serif;">
+	<body style="background-color: #f2ecdd;">
 		<!-- Bootstrap Header -->
 		<!-- Bootstrap Header with Full Z-Index -->
 		<div class="dropdown-overlay" id="dropdownOverlay"></div>
@@ -123,7 +144,7 @@
             <div class="container-fluid d-flex align-items-center">
 
                 <!-- Desktop Navbar -->
-                <div class="d-none d-lg-flex w-100 justify-content-between align-items-center navbar-desktop">
+                <div class="d-none d-lg-flex w-100 justify-content-between align-items-center mt-2 navbar-desktop">
                     <!-- Logo -->
                     <h6 class="header__heading mobile-header-logo d-flex align-items-center m-0">
                         <a href="/" class="header__heading-link navbar-brand text-decoration-none">
@@ -151,37 +172,44 @@
                 <!-- Mobile Navbar (top row) -->
                 <div class="d-lg-none w-100 d-flex justify-content-between align-items-center navbar-mobile">
                     <!-- hamburger left -->
-                    <i class="fa-solid fa-bars" id="menuToggle" style="font-size:20px; cursor:pointer;"></i>
+                    
 
                     <!-- centered logo -->
                     <h6 class="header__heading mobile-header-logo m-0" style="text-align:center; flex:1;">
+						<div></div>
                         <a href="/" class="header__heading-link navbar-brand text-decoration-none"
                             style="color:var(--accent); text-decoration:none;">
                             <div class="logo header__logo-wrapper" style="justify-content:center;">
                                 <img src="{{ asset('assets/images/VEDARO_logo.png') }}" alt="logo">
                             </div>
                         </a>
+						<div class="header-icons d-flex align-items-center gap-3"
+							style="justify-content:flex-end;">
+						 <a href="/profile"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
                     </h6>
-
-                    <!-- small icons on right -->
-                    <div class="header-icons d-flex align-items-center gap-3"
-                        style="justify-content:flex-end; min-width:72px;">
-                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </div>
+				</div>
                 </div>
 
+				
             </div>
         </nav>
-
+		
         <!-- Mobile Search row (below top row) -->
-        <div class="mobile-search-row d-lg-none">
-            <div class="search-bar" style="max-width:100%;">
-                <i class="fa fa-search search-icon" aria-hidden="true"></i>
+        <div class="mobile-search-row d-lg-none d-flex justify-content-between align-items-center">
+			<i class="fa-solid fa-bars" id="menuToggle" style="font-size:20px; cursor:pointer; margin-right: 20px;"></i>
+
+			<div class="search-bar">
+				<i class="fa fa-search search-icon" aria-hidden="true"></i>
                 <input type="text" placeholder="Search by category" />
             </div>
-        </div>
+			<div class="header-icons">
+				<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+				<i class="fa-regular fa-heart" aria-hidden="true"></i>
+		</div>
 
+	</div>
+	
+			
         <!-- NAVIGATION CATEGORIES (Desktop Only) -->
         <div class="categories">
             <a href="/limited_edition"><i class="fa-solid fa-gem"></i> Limited edition</a>
@@ -284,6 +312,9 @@
 		</main>
 
 		<style>
+
+/* #0f2a1d -dark ...... #f2ecdd - light */
+
     /* Footer Styles */
     .footer-heading {
         position: relative;
@@ -296,7 +327,7 @@
         bottom: 0;
         width: 40px;
         height: 2px;
-        background-color: #fff;
+        background-color: #f2ecdd;
     }
     .footer-link {
         transition: color 0.3s ease;
@@ -327,7 +358,7 @@
         color: #212529;
     }
     .social-icons a {
-        color: #fff;
+        color: #f2ecdd;
         font-size: 1.5rem;
         transition: color 0.3s ease;
     }
@@ -338,11 +369,16 @@
         border-top: 1px solid rgba(255,255,255,0.2);
         padding-top: 15px;
         margin-top: 20px;
+		color:#bcb8ad;
     }
     #footer-img {
-        max-width: 180px;
+        max-width: 60px;
         height: auto;
     }
+
+	.list-unstyled li a{
+		color:#f2ecdd;
+	}
 
     /* Responsive */
     @media (max-width: 767.98px) {
@@ -359,14 +395,14 @@
     }
 </style>
 
-<footer id="footer" style="background:#0f2a1d;" class="text-white pt-5 pb-3 w-100">
+<footer id="footer" style="background:#0f2a1d;color: #f2ecdd;" class=" pt-5 pb-3 w-100">
     <div class="container">
         <div class="row gy-5 align-items-start">
             <!-- Logo + Social -->
             <div class="col-12 col-md-3 text-center text-md-start">
                 <img id="footer-img" src="{{ asset('assets/images/VEDARO_logo.png') }}" alt="VEDARO Logo" class="img-fluid mb-3">
                 <h6 class="mb-2 fs-6">Follow us:</h6>
-                <div class="d-flex gap-3 social-icons">
+                <div class="d-flex gap-4 social-icons">
                     <a href="#"><i class="fa-brands fa-instagram"></i></a>
                     <a href="#"><i class="fa-brands fa-facebook"></i></a>
                     <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
@@ -377,12 +413,12 @@
             <div class="col-6 col-md-3">
                 <h5 class="fw-semibold mb-3 footer-heading">Quick Links</h5>
                 <ul class="list-unstyled small">
-                    <li><a href="/" class="footer-link text-white text-decoration-none">Home</a></li>
-                    <li><a href="/shop" class="footer-link text-white text-decoration-none">Shop all</a></li>
-                    <li><a href="/limited_edition" class="footer-link text-white text-decoration-none">Limited Edition</a></li>
-                    <li><a href="/cart" class="footer-link text-white text-decoration-none">Cart</a></li>
-                    <li><a href="/favorite" class="footer-link text-white text-decoration-none">Favorite</a></li>
-                    <li><a href="/account" class="footer-link text-white text-decoration-none">Account</a></li>
+                    <li><a href="/" class="footer-link text-decoration-none">Home</a></li>
+                    <li><a href="/shop" class="footer-link text-decoration-none">Shop all</a></li>
+                    <li><a href="/limited_edition" class="footer-link text-decoration-none">Limited Edition</a></li>
+                    <li><a href="/cart" class="footer-link text-decoration-none">Cart</a></li>
+                    <li><a href="/favorite" class="footer-link text-decoration-none">Favorite</a></li>
+                    <li><a href="/account" class="footer-link text-decoration-none">Account</a></li>
                 </ul>
             </div>
 
@@ -390,17 +426,17 @@
             <div class="col-6 col-md-3">
                 <h5 class="fw-semibold mb-3 footer-heading">Other Links</h5>
                 <ul class="list-unstyled small">
-                    <li><a href="/privacy_policy" class="footer-link text-white text-decoration-none">Privacy Policy</a></li>
-                    <li><a href="/terms_and_condition" class="footer-link text-white text-decoration-none">Terms & Conditions</a></li>
-                    <li><a href="/cancellation_refund" class="footer-link text-white text-decoration-none">Refund Policy</a></li>
-                    <li><a href="/shipping_policy" class="footer-link text-white text-decoration-none">Shipping Policy</a></li>
+                    <li><a href="/privacy_policy" class="footer-link text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="/terms_and_condition" class="footer-link text-decoration-none">Terms & Conditions</a></li>
+                    <li><a href="/cancellation_refund" class="footer-link text-decoration-none">Refund Policy</a></li>
+                    <li><a href="/shipping_policy" class="footer-link text-decoration-none">Shipping Policy</a></li>
                 </ul>
             </div>
 
             <!-- Newsletter -->
             <div class="col-12 col-md-3">
                 <h5 class="fw-semibold mb-3 footer-heading">Subscribe to our newsletter</h5>
-                <p class="text-white-50 small">
+                <p class=-50 small">
                     Sign up for Vedaro newsletter & be the first to discover the latest collections, special offers, and behind-the-scenes glimpses.
                 </p>
                 <form>
@@ -413,12 +449,12 @@
         </div>
 
         <!-- Bottom -->
-        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center small text-white-50">
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-end align-items-center gap-3 small-50">
             <div>
                 © 2025 VEDARO
             </div>
             <div>
-                POWERED BY <a href="https://metawish.ai/" class="text-white">Metawish.ai</a>
+                POWERED BY <a href="https://metawish.ai/" class=">Metawish.ai</a>
             </div>
         </div>
     </div>
@@ -476,12 +512,7 @@
 			color: #0d6efd !important; /* Example active color (Bootstrap primary blue) */
 			}
 			/* Padding for the body to prevent content from being hidden behind the fixed footer */
-			@media (max-width: 991.98px) { /* Applies to screens smaller than large (lg) breakpoint */
-			body {
-			/* Adjusted padding-bottom here to match common mobile nav heights more closely */
-			padding-bottom: 60px; /* This should be the height of your mobile fixed footer + a little extra */
-			}
-			}
+			
 			/* General responsive adjustments (from previous responses) */
 			@media (max-width: 767.98px) {
 			#myFixedBottomElement{
@@ -527,7 +558,7 @@
 			}
 		</style>
 
-		<div id="myFixedBottomElement" class="bg-dark text-white text-center py-2 shadow-lg">
+		<!-- <div id="myFixedBottomElement" class="bg-dark text-center py-2 shadow-lg">
 			<div class="container-fluid">
 				<div class="d-flex justify-content-around align-items-center">
 					<a href="/" class="bottom-nav-item text-white-50 text-decoration-none d-flex flex-column align-items-center flex-grow-1">
@@ -548,7 +579,9 @@
 					</a>
 				</div>
 			</div>
-		</div>
+		</div> -->
+
+
 		<!-- Mobile Search Overlay -->
 		<div id="mobileSearchBox" class="mobile-search-overlay">
 			<div class="container d-flex align-items-center">

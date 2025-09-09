@@ -31,6 +31,12 @@
       --accent-clr: #5e63ff;
       --secondary-text-clr: #b0b3c1;
     }
+    @font-face {
+					font-family: "MyCustomFont";
+					src: url("{{ asset('fonts/myfont.ttf') }}") format("truetype");
+					font-weight: normal;
+					font-style: normal;
+					}
 
     * {
       margin: 0;
@@ -38,7 +44,7 @@
     }
 
     html {
-      font-family: Poppins, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "MyCustomFont", sans-serif;
       line-height: 1.5rem;
     }
 

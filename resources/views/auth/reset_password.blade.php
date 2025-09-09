@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Password Reset Request</title>
     <style>
+        @font-face {
+					font-family: "MyCustomFont";
+					src: url("{{ asset('fonts/myfont.ttf') }}") format("truetype");
+					font-weight: normal;
+					font-style: normal;
+					}
         /* Styling for the email */
         body {
-            font-family: Arial, sans-serif;
+            font-family: "MyCustomFont", sans-serif;
             background-color: #f4f4f4;
             color: #333;
             padding: 20px;

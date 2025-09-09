@@ -15,9 +15,14 @@
 		<link rel="stylesheet" href="{{ asset('/assets/css/slider.css') }}">
 		<link rel="stylesheet" href="{{ asset('/assets/css/suggestion.css') }}">
 		<link rel="stylesheet" href="{{ asset('/assets/css/categoryHome.css') }}">
-		<link rel="stylesheet" href="{{ asset('/assets/css/limitedAdditionHome.css') }}">
 		<link rel="stylesheet" href="{{ asset('/assets/css/aboutHome.css') }}">
 		<link rel="stylesheet" href="{{ asset('/assets/css/featureSection.css') }}">
+		<link rel="stylesheet" href="{{ asset('/assets/css/videoHome.css') }}">
+		<link rel="stylesheet" href="{{ asset('/assets/css/divinity.css') }}">
+		<link rel="stylesheet" href="{{ asset('/assets/css/limitedAdditionHome.css') }}">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
 @section('content')
 <!-- SweetAlert2 CDN -->
 @if(session('success'))
@@ -36,6 +41,13 @@
 $activeBanner = $banners->where('is_active', true)->first();
 @endphp
 @if($activeBanner)
+
+
+
+<div class="orderWhatsApp">
+   <div class="wIcon"><i class="fa-brands fa-whatsapp"></i></div>
+   <div class="wText">Order with Whatsapp</div>
+</div>
 
 <!-- <section class="d-flex flex-column flex-md-row h-100vh">
    {{-- Image Banner --}}
@@ -84,221 +96,502 @@ $activeBanner = $banners->where('is_active', true)->first();
         <div class="dots-container" id="dots-container">
         </div>
     </div>
-        </section> -->
-
-
-@endif
-
-
-
-
-<section>
+   </section> -->
+   
+   
+   @endif
+   
+   <!-- <section>
       <div class="slider-container">
-        <div class="slider" id="slider">
-            <!-- Slides will be added dynamically -->
+         <div class="slider" id="slider">
+            </div>
+            <div class="arrow arrow-left" id="prev"></div>
+            <div class="arrow arrow-right" id="next"></div>
+            <div class="pagination" id="pagination"></div>
+            <div class="slide-counter" id="counter"></div>
+            <div class="slider-decoration"></div>
+            <div class="slider-decoration-2"></div>
+         </div>
+      </section> -->
+  
+ 
+
+
+
+
+ <div class="w-full flex flex-col items-center">
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <!-- These are your 7 images. The script will handle cloning for the infinite loop. -->
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2020/01/14/16/22/opal-4765457_1280.jpg" alt="Showcase Image 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2014/10/24/08/09/diamond-500872_1280.jpg" alt="Showcase Image 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/pearl-8012322_1280.jpg" alt="Showcase Image 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2015/10/01/15/14/beads-967179_1280.jpg" alt="Showcase Image 4">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2020/01/14/16/22/opal-4765457_1280.jpg" alt="Showcase Image 5">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Showcase Image 6">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Showcase Image 7">
+                </div>
+            </div>
         </div>
-        <div class="arrow arrow-left" id="prev"></div>
-        <div class="arrow arrow-right" id="next"></div>
-        <div class="pagination" id="pagination"></div>
-        <div class="slide-counter" id="counter"></div>
-        <div class="slider-decoration"></div>
-        <div class="slider-decoration-2"></div>
+        <div class="pagination-dots mt-8">
+            <!-- Dots will be generated here by JavaScript -->
+        </div>
     </div>
+
+
+
+
+
+
+
+      <section class="collection-section">
+         <div class="collection-header">
+               <h2>Our Collection</h2>
+               <p>Take a look at our new Collections</p>
+         </div>
+
+         <div class="collection-banner">
+               <img src="https://cdn.pixabay.com/photo/2015/10/01/15/14/beads-967179_1280.jpg" alt="Collection Banner">
+         </div>
+
+         <div class="collection-grid">
+               <div class="collection-item">
+                  <img src="https://picsum.photos/id/1011/400/400" alt="Product 1">
+               </div>
+               <div class="collection-item">
+                  <img src="https://picsum.photos/id/1012/400/400" alt="Product 2">
+               </div>
+               <div class="collection-item">
+                  <img src="https://picsum.photos/id/1013/400/400" alt="Product 3">
+               </div>
+         </div>
+      </section>
+
+
+<section class="category-section"> 
+   <div class="category-header"> 
+      <h2>Find your Perfect Match</h2> 
+      <p>Shop by your choice</p> 
+   </div> <div class="category-grid"> 
+      <div class="category-card" > 
+         <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" alt="Rings"> 
+         <h3>Rings</h3> 
+      </div> 
+      <div class="category-card"> 
+         <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Mangalsutra"> 
+         <h3>Mangalsutra</h3> 
+      </div> <div class="category-card"> 
+         <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" alt="Bracelets">
+          <h3>Bracelets</h3>
+          </div> <div class="category-card"> 
+            <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" alt="Pendants">
+             <h3>Pendants</h3>
+             </div> 
+             <div class="category-card" > 
+               <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Necklaces">
+                <h3>Necklaces</h3> 
+               </div> 
+               <div class="category-card"> 
+                  <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" alt="Earrings">
+                   <h3>Earrings</h3> 
+                  </div>
+                   <div class="category-card"> <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" alt="Shop All"> 
+                   <h3>Shop All</h3>
+                   </div> 
+                   <div class="category-card">
+                      <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Limited Edition"> 
+                      <h3>Limited Edition</h3>
+                      </div> 
+                     </div> 
 </section>
 
-
-     <section class="collection-section">
-        <div class="collection-header">
-            <h2>Our Collection</h2>
-            <p>Take a look at our new Collections</p>
-        </div>
-
-        <div class="collection-banner">
-            <img src="https://cdn.pixabay.com/photo/2015/10/01/15/14/beads-967179_1280.jpg" alt="Collection Banner">
-        </div>
-
-        <div class="collection-grid">
-            <div class="collection-item">
-                <img src="https://picsum.photos/id/1011/400/400" alt="Product 1">
-            </div>
-            <div class="collection-item">
-                <img src="https://picsum.photos/id/1012/400/400" alt="Product 2">
-            </div>
-            <div class="collection-item">
-                <img src="https://picsum.photos/id/1013/400/400" alt="Product 3">
-            </div>
-        </div>
-    </section>
-
-
-<!-- Perfect match -->
-
-     <section class="category-section">
-        <div class="category-header">
-            <h2>Find your Perfect Match</h2>
-            <p>Shop by your choice</p>
-        </div>
-        <div class="category-grid">
-            <div class="category-card" style="background-color: #f4e1e6;">
-                <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" alt="Rings">
-                <h3>Rings</h3>
-            </div>
-            <div class="category-card" style="background-color: #fff3e0;">
-                <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Mangalsutra">
-                <h3>Mangalsutra</h3>
-            </div>
-            <div class="category-card" style="background-color: #e6f3f5;">
-                <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" alt="Bracelets">
-                <h3>Bracelets</h3>
-            </div>
-            <div class="category-card" style="background-color: #e6f3f5;">
-                <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" alt="Pendants">
-                <h3>Pendants</h3>
-            </div>
-            <div class="category-card" style="background-color: #f4e1e6;">
-                <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Necklaces">
-                <h3>Necklaces</h3>
-            </div>
-            <div class="category-card" style="background-color: #e6f3f5;">
-                <img src="https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg" alt="Earrings">
-                <h3>Earrings</h3>
-            </div>
-            <div class="category-card" style="background-color: #d9c2a7;">
-                <img src="https://cdn.pixabay.com/photo/2015/05/31/15/04/plastic-792092_1280.jpg" alt="Shop All">
-                <h3>Shop All</h3>
-            </div>
-            <div class="category-card" style="background-color: #d9c2a7;">
-                <img src="https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg" alt="Limited Edition">
-                <h3>Limited Edition</h3>
-            </div>
-        </div>
-    </section>
-
-
-
-
-
-
-
-
-<section class="limited-edition">
-   <div class="limited-edition-box">
-
-      <div class="limited-edition__header">
-         <h2>Limited Edition</h2>
-         <p>Shop our exclusive limited edition Jewels.</p>
-      </div>
-      
-      <div class="limited-edition__grid">
-         <!-- Left large block -->
-         <div class="limited-edition__large">
-            <!-- Replace with image or video -->
-            <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="Limited Edition" />
-         </div>
-         
-         <!-- Right stacked blocks -->
-         <div class="limited-edition__right">
-            <div class="limited-edition__small">
-               <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="Jewelry 1" />
-            </div>
-            <div class="limited-edition__small">
-               <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="Jewelry 2" />
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
 
 
 <section class="suggestions-section">
-   <h2 class="header-title-suggestion">Suggestions for you</h2>
+  <h2 class="header-title-suggestion">Suggestions for You</h2>
 
   <!-- Top row -->
   <div class="row-container">
-    <div class="arrow left" onclick="moveSlide('top', -1)">&#8249;</div>
-    <div class="slider-track" id="top-slider">
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
+    <div class="arrow left disabled">&#8249;</div>
+    <div class="slider-wrapper">
+      <div class="slider-track">
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 1</p>
+          <p class="price">$29.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 2</p>
+          <p class="price">$39.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product 3</p>
+          <p class="price">$19.99</p>
+        </div>
+        <!-- add more cards -->
       </div>
     </div>
-    <div class="arrow right" onclick="moveSlide('top', 1)">&#8250;</div>
+    <div class="arrow right">&#8250;</div>
   </div>
 
   <!-- Bottom row -->
   <div class="row-container">
-    <div class="arrow left" onclick="moveSlide('bottom', -1)">&#8249;</div>
-    <div class="slider-track" id="bottom-slider">
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
-      </div>
-      <div class="product-card">
-        <img src="https://cdn.pixabay.com/photo/2014/04/28/21/59/gem-334066_1280.jpg" alt="">
-        <p>Enticing petit drop earing</p>
-        <p class="price">₹44,112.11</p>
+    <div class="arrow left disabled">&#8249;</div>
+    <div class="slider-wrapper">
+      <div class="slider-track">
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product A</p>
+          <p class="price">$15.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product B</p>
+          <p class="price">$22.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Product">
+          <p>Suggestion Product C</p>
+          <p class="price">$45.00</p>
+        </div>
+        <!-- add more cards -->
       </div>
     </div>
-    <div class="arrow right" onclick="moveSlide('bottom', 1)">&#8250;</div>
+    <div class="arrow right">&#8250;</div>
   </div>
 </section>
+
+
+
+<div class="vedaro-hero">
+   
+   <div class="vedaro-overlay">
+      <div class="vedaro-logo">A Touch of Divinity.</div>
+      <h3 class="vedaro-heading">Vedaro spiritual gifting brings together tradition and <br> elegance, perfect for those you love.</h3>
+   </div>
+   
+   <div class="vedaro-img-container">
+      <img src="https://cdn.pixabay.com/photo/2017/06/30/11/05/gift-box-2458012_1280.jpg" alt="Vedaro Banner" class="vedaro-bg">
+      <a href="#" class="vedaro-btn">Shop Now</a>
+   </div>
+
+
+  <section class="divinity-section">
+
+  <!-- Top row -->
+  <div class="row-container">
+    <div class="arrow left disabled">&#8249;</div>
+    <div class="slider-wrapper">
+      <div class="slider-track">
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 1</p>
+          <p class="price">$55.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 2</p>
+          <p class="price">$65.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product 3</p>
+          <p class="price">$75.00</p>
+        </div>
+        <!-- add more cards -->
+      </div>
+    </div>
+    <div class="arrow right">&#8250;</div>
+  </div>
+
+  <!-- Bottom row -->
+  <div class="row-container">
+    <div class="arrow left disabled">&#8249;</div>
+    <div class="slider-wrapper">
+      <div class="slider-track">
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product A</p>
+          <p class="price">$85.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product B</p>
+          <p class="price">$95.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <div class="product-card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/23/09/23/cameo-8012321_1280.jpg" alt="Divinity">
+          <p>Divinity Product C</p>
+          <p class="price">$105.00</p>
+        </div>
+        <!-- add more cards -->
+      </div>
+    </div>
+    <div class="arrow right">&#8250;</div>
+  </div>
+</section>
+</div>
+
+
+
+
+  <!-- video container codes -->
+
+
+<div class="d-flex flex-column align-items-center justify-content-center overflow-hidden">
+
+    <div class="text-center w-100 px-4" style="max-width: 960px;">
+      <h1 class="text-3xl md:text-4xl font-semibold text-[#1A3A32]">Discover Vedaro, As It Was Meant to Be Seen.</h1>
+        <div class="carousel-container position-relative d-flex align-items-center justify-content-center w-100 mt-5" style="height: 500px;">
+            
+           <button id="prevBtn" class="nav-arrow position-absolute start-0 z-2 rounded-4 d-flex align-items-center justify-content-center border-0"
+               style="width: clamp(40px, 8vw, 60px); height: clamp(60px, 15vw, 120px); left: 0; transform: translateX(25%);">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="50%" height="50%" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                           </svg>
+                        </button>
+
+                        <div id="carousel" class="carousel position-relative w-100 h-100 d-flex align-items-center justify-content-center">
+                        </div>
+
+                        <button id="nextBtn" class="nav-arrow position-absolute end-0 z-2 rounded-4 d-flex align-items-center justify-content-center border-0"
+                        style="width: clamp(40px, 8vw, 60px); height: clamp(60px, 15vw, 120px); right: 0; transform: translateX(-25%);">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="50%" height="50%" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+         </button>
+
+
+        </div>
+    </div>
+</div>
+
+
 
 
 
@@ -315,11 +608,11 @@ $activeBanner = $banners->where('is_active', true)->first();
             <p class="text-muted mb-4" style="line-height: 1.7;">
                Vedaro was founded by Bhavya Garodia, a young visionary from Rajasthan with an old soul and a deep reverence for timeless beauty. Raised amidst the spiritual richness of Indian tradition and driven by a passion for design, Bhavya envisioned a brand where purity meets purpose. Vedaro was born not just to adorn, but to tell stories — of devotion, detail, and quiet luxury. Each piece reflects his belief: that true elegance lies in simplicity, and meaning is the finest ornament.
             </p>
-            <a href="/about">
+            <!-- <a href="/about">
             <button class="btn border border-dark text-dark text-uppercase px-4 py-2 small fw-semibold" style="transition: 0.3s;">
             About  
             </button>
-            </a>
+            </a> -->
          </div>
          <div class="col-md-6 text-center imageAbout">
             <img src="{{ asset('assets/images/about/about.jpg') }}" alt="VEDARO Store" class="img-fluid rounded shadow-sm" style="max-height: 450px; object-fit: cover;">
@@ -330,7 +623,8 @@ $activeBanner = $banners->where('is_active', true)->first();
 
 
 
-<section class="features-section">
+<section style="display: flex; justify-content: center;" >
+   <div class="features-section">
     <div class="feature-box">
       <div class="feature-icon"><i class="fas fa-hands"></i></div>
       <div class="feature-title">Hand Crafted</div>
@@ -354,9 +648,8 @@ $activeBanner = $banners->where('is_active', true)->first();
         Our jewelry blends traditional artistry with modern elegance, made to be worn every day or treasured for years.
       </div>
     </div>
+    </div>
   </section>
-
-
 
 
 
@@ -503,7 +796,7 @@ $activeBanner = $banners->where('is_active', true)->first();
 
 
 {{-- touch section  --}}
-<div class="touch_section">
+<!-- <div class="touch_section">
    <div class="center_wr">
       <div class="touch_inner dis_fl">
          <div class="touch_inner_first">
@@ -511,7 +804,7 @@ $activeBanner = $banners->where('is_active', true)->first();
       </div>
    </div>
 </div>
-</div>
+</div> -->
 @php
 $activeCategories =  $categories->where('active', true); // Get 8 active categories
 @endphp
@@ -550,7 +843,7 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
 @endif
 {{-- Home Categories Section --}}
 @foreach($homeCategories as $category)
-<section class="position-relative w-100 mb-5" style="padding: 0;">
+<!-- <section class="position-relative w-100 mb-5" style="padding: 0;">
    <div class="d-flex align-items-center mb-4">
       <div class="me-2" style="width: 5px; height: 30px; background-color: #0d6efd;"></div>
       <h3 class="mb-0 text-primary fw-bold">
@@ -633,7 +926,7 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
       <i class="fas fa-chevron-right"></i>
       </button>
    </div>
-</section>
+</section> -->
 @endforeach
 
 
@@ -1109,7 +1402,7 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
    }
 </script>
 <!--script for categories scrolling section -->
-<script>
+<!-- <script>
    document.addEventListener('DOMContentLoaded', function() {
        const slider = document.querySelector('.categories-slider');
        const prevBtn = document.querySelector('.slider-prev');
@@ -1146,12 +1439,158 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
        // Initialize arrow visibility
        slider.dispatchEvent(new Event('scroll'));
    });
-</script>
+</script> -->
 
+
+<!-- <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize sliders
+            initSlider('top');
+            initSlider('bottom');
+
+            // Add event listeners to arrows
+            document.getElementById('top-left-arrow').addEventListener('click', function () {
+                moveSlide('top', -1); // Scroll left (move one item to the left)
+            });
+
+            document.getElementById('top-right-arrow').addEventListener('click', function () {
+                moveSlide('top', 1); // Scroll right (move one item to the right)
+            });
+
+            document.getElementById('bottom-left-arrow').addEventListener('click', function () {
+                moveSlide('bottom', -1); // Scroll left (move one item to the left)
+            });
+
+            document.getElementById('bottom-right-arrow').addEventListener('click', function () {
+                moveSlide('bottom', 1); // Scroll right (move one item to the right)
+            });
+        });
+
+        function initSlider(sliderId) {
+            const slider = document.getElementById(sliderId + '-slider');
+            const cards = slider.querySelectorAll('.product-card');
+            const cardWidth = cards[0].offsetWidth + 20; // width + gap
+
+            // Store initial state
+            slider.dataset.currentPosition = 0;
+            slider.dataset.cardWidth = cardWidth;
+            slider.dataset.totalCards = cards.length;
+            slider.dataset.currentIndex = 0;
+
+            // Update arrow states
+            updateArrowState(sliderId);
+        }
+
+        function moveSlide(sliderId, direction) {
+            const slider = document.getElementById(sliderId + '-slider');
+            const currentPosition = parseInt(slider.dataset.currentPosition);
+            const cardWidth = parseInt(slider.dataset.cardWidth);
+            const totalCards = parseInt(slider.dataset.totalCards);
+            let currentIndex = parseInt(slider.dataset.currentIndex || 0);
+
+            // Calculate new index (move one item at a time)
+            currentIndex += direction;
+
+            // Ensure we don't scroll past the beginning or end
+            if (currentIndex < 0) {
+                currentIndex = 0;
+            }
+
+            // Calculate how many cards are visible in the container
+            const container = slider.parentElement;
+            const containerWidth = container.offsetWidth;
+            const visibleCards = Math.floor(containerWidth / cardWidth);
+
+            // Don't scroll past the last item
+            if (currentIndex > totalCards - visibleCards) {
+                currentIndex = totalCards - visibleCards;
+            }
+
+            // Calculate new position
+            const newPosition = -currentIndex * cardWidth;
+
+            // Apply the new position
+            slider.style.transform = `translateX(${newPosition}px)`;
+            slider.dataset.currentPosition = newPosition;
+            slider.dataset.currentIndex = currentIndex;
+
+            // Update arrow states
+            updateArrowState(sliderId);
+        }
+
+        function updateArrowState(sliderId) {
+            const slider = document.getElementById(sliderId + '-slider');
+            const currentIndex = parseInt(slider.dataset.currentIndex || 0);
+            const totalCards = parseInt(slider.dataset.totalCards);
+            const cardWidth = parseInt(slider.dataset.cardWidth);
+
+            // Calculate how many cards are visible in the container
+            const container = slider.parentElement;
+            const containerWidth = container.offsetWidth;
+            const visibleCards = Math.floor(containerWidth / cardWidth);
+
+            const leftArrow = document.getElementById(sliderId + '-left-arrow');
+            const rightArrow = document.getElementById(sliderId + '-right-arrow');
+
+            // Enable/disable arrows based on current position
+            if (currentIndex === 0) {
+                leftArrow.classList.add('disabled');
+            } else {
+                leftArrow.classList.remove('disabled');
+            }
+
+            if (currentIndex >= totalCards - visibleCards) {
+                rightArrow.classList.add('disabled');
+            } else {
+                rightArrow.classList.remove('disabled');
+            }
+        }
+</script> -->
 
 
 <script>
-        // Initialize slider with data
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".row-container").forEach((container) => {
+        const track = container.querySelector(".slider-track");
+        const cards = container.querySelectorAll(".product-card");
+        const leftArrow = container.querySelector(".arrow.left");
+        const rightArrow = container.querySelector(".arrow.right");
+
+        let currentIndex = 0;
+        const gap = parseInt(getComputedStyle(track).gap) || 20;
+        const cardWidth = cards[0]?.offsetWidth || 160;
+
+        function moveSlide(direction) {
+            const visibleCards = Math.floor(track.offsetWidth / (cardWidth + gap));
+            const maxIndex = cards.length - visibleCards;
+
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+            const offset = -(currentIndex * (cardWidth + gap));
+            track.style.transform = `translateX(${offset}px)`;
+
+            // Update arrow states
+            if (leftArrow) leftArrow.classList.toggle("disabled", currentIndex === 0);
+            if (rightArrow) rightArrow.classList.toggle("disabled", currentIndex === maxIndex);
+        }
+
+        if (leftArrow) leftArrow.addEventListener("click", () => moveSlide(-1));
+        if (rightArrow) rightArrow.addEventListener("click", () => moveSlide(1));
+
+        // Initialize position
+        moveSlide(0);
+
+        // Reset when resizing
+        window.addEventListener("resize", () => {
+            currentIndex = 0;
+            moveSlide(0);
+        });
+    });
+});
+</script>
+<!-- <script>
         const sliderData = [
             {
                 src: "https://cdn.pixabay.com/photo/2015/03/13/14/44/bracelet-671789_1280.jpg",
@@ -1162,6 +1601,21 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
                 src: "https://cdn.pixabay.com/photo/2015/02/01/16/14/treasure-chest-619762_1280.jpg",
                 title: "Slide 2",
                 alt: "Slide 2"
+            },
+            {
+                src: "https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg",
+                title: "Slide 3",
+                alt: "Slide 3"
+            },
+            {
+                src: "https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg",
+                title: "Slide 3",
+                alt: "Slide 3"
+            },
+            {
+                src: "https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg",
+                title: "Slide 3",
+                alt: "Slide 3"
             },
             {
                 src: "https://cdn.pixabay.com/photo/2017/04/24/07/03/jewelry-2255622_1280.jpg",
@@ -1181,7 +1635,6 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
         const nextBtn = document.getElementById('next');
         const counter = document.getElementById('counter');
         
-        // Create slides
         sliderData.forEach((slide, index) => {
             const slideElement = document.createElement('div');
             slideElement.classList.add('slide');
@@ -1197,7 +1650,6 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
         let currentIndex = 0;
         let isTransitioning = false;
 
-        // Clone first and last slides for infinite effect
         const firstClone = slides[0].cloneNode(true);
         const lastClone = slides[totalSlides - 1].cloneNode(true);
         
@@ -1210,7 +1662,6 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
         const allSlides = document.querySelectorAll('.slide');
         const totalAllSlides = allSlides.length;
 
-        // Create pagination dots
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('div');
             dot.classList.add('dot');
@@ -1225,13 +1676,11 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
 
         const dots = document.querySelectorAll('.dot');
 
-        // Function to update slider position and UI
         function updateSlider() {
             const slideWidth = slides[0].offsetWidth + 25; // slide width + gap
             const containerWidth = slider.parentElement.offsetWidth;
             const offset = containerWidth / 2 - slideWidth / 2;
             
-            // If we're at the cloned first slide (index 0), jump to the real last slide
             if (currentIndex === 0) {
                 setTimeout(() => {
                     isTransitioning = true;
@@ -1246,7 +1695,6 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
                 }, 600);
             }
             
-            // If we're at the cloned last slide (index totalSlides + 1), jump to the real first slide
             else if (currentIndex === totalAllSlides - 1) {
                 setTimeout(() => {
                     isTransitioning = true;
@@ -1261,10 +1709,8 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
                 }, 600);
             }
             
-            // Update the transform
             slider.style.transform = `translateX(${-currentIndex * slideWidth + offset}px)`;
 
-            // Update active slide and dots
             allSlides.forEach((slide, index) => {
                 const realIndex = getRealIndex(index);
                 slide.classList.toggle('active', realIndex === currentIndex);
@@ -1274,24 +1720,22 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
                 dot.classList.toggle('active', index === getRealIndex(currentIndex));
             });
 
-            // Update counter
             counter.textContent = `${getRealIndex(currentIndex) + 1} / ${totalSlides}`;
         }
 
-        // Helper function to get the real index (excluding clones)
         function getRealIndex(index) {
-            if (index === 0) return totalSlides - 1; // First clone is last slide
-            if (index === totalAllSlides - 1) return 0; // Last clone is first slide
-            return index - 1; // Adjust for the prepended clone
+            if (index === 0) return totalSlides - 1; 
+            if (index === totalAllSlides - 1) return 0; 
+            return index - 1;
         }
 
-        // Function to navigate to a specific slide
+       
         function goToSlide(index) {
-            currentIndex = index + 1; // Adjust for the prepended clone
+            currentIndex = index + 1; 
             updateSlider();
         }
 
-        // Next and previous navigation
+    
         nextBtn.addEventListener('click', () => {
             if (!isTransitioning) {
                 currentIndex++;
@@ -1366,53 +1810,291 @@ $activeCategories =  $categories->where('active', true); // Get 8 active categor
         window.addEventListener('resize', () => {
             updateSlider();
         });
+    </script>-->
+
+
+
+
+<script> 
+   // Optional: Add hover effect enhancement
+document.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+        card.style.transform = 'scale(1.05)';
+        
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'scale(1)';
+        
+    });
+});
+</script>
+
+  <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.querySelector('.carousel-track');
+            const paginationContainer = document.querySelector('.pagination-dots');
+            const originalSlides = Array.from(track.children);
+            let isTransitioning = false;
+            let intervalId;
+
+            // --- Setup Clones for Seamless Loop ---
+            // Clone the first few and last few slides to ensure the loop is always smooth
+            const clonesToCreate = 3;
+            for (let i = 0; i < clonesToCreate; i++) {
+                const cloneFirst = originalSlides[i].cloneNode(true);
+                cloneFirst.classList.add('clone');
+                track.appendChild(cloneFirst);
+
+                const cloneLast = originalSlides[originalSlides.length - 1 - i].cloneNode(true);
+                cloneLast.classList.add('clone');
+                track.insertBefore(cloneLast, originalSlides[0]);
+            }
+
+            const allSlides = Array.from(track.children);
+            // We start at the second image from the original set
+            let currentIndex = clonesToCreate + 1;
+
+            // --- Create Pagination Dots ---
+            originalSlides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.classList.add('dot');
+                dot.addEventListener('click', () => {
+                    setPosition(clonesToCreate + index);
+                    // Reset interval on manual navigation
+                    startAutoScroll();
+                });
+                paginationContainer.appendChild(dot);
+            });
+            const dots = Array.from(paginationContainer.children);
+
+            const getSlideWidth = () => {
+                const slide = originalSlides[0]; // Calculate based on an original slide
+                const style = window.getComputedStyle(slide);
+                const margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+                return slide.offsetWidth + margin;
+            };
+
+            const updateActiveElements = () => {
+                // Calculate which of the ORIGINAL slides should be active (0-6)
+                const activeOriginalIndex = (currentIndex - clonesToCreate + originalSlides.length) % originalSlides.length;
+
+                allSlides.forEach((slide, index) => {
+                    slide.classList.toggle('active', index === currentIndex);
+                });
+
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === activeOriginalIndex);
+                });
+            };
+
+            const setPosition = (index, withTransition = true) => {
+                const slideWidth = getSlideWidth();
+                // Calculate an offset to center the active slide in the viewport.
+                // Using window.innerWidth is more reliable for getting the full viewport width.
+                const containerWidth = window.innerWidth;
+                const offset = (containerWidth / 2) - (slideWidth / 2);
+                const transformValue = -(slideWidth * index) + offset;
+
+                track.style.transition = withTransition ? 'transform 0.8s ease-in-out' : 'none';
+                track.style.transform = `translateX(${transformValue}px)`;
+                currentIndex = index;
+                updateActiveElements();
+            };
+
+            const moveToNext = () => {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                setPosition(currentIndex + 1);
+            };
+
+            // --- Event Listener for Loop Reset ---
+            track.addEventListener('transitionend', () => {
+                isTransitioning = false;
+                // If we've reached one of the clones at the end
+                if (currentIndex >= clonesToCreate + originalSlides.length) {
+                    setPosition(currentIndex - originalSlides.length, false);
+                }
+                // If we've reached one of the clones at the beginning (for potential manual controls)
+                if (currentIndex < clonesToCreate) {
+                    setPosition(currentIndex + originalSlides.length, false);
+                }
+            });
+
+            const startAutoScroll = () => {
+                clearInterval(intervalId); // Clear existing interval
+                intervalId = setInterval(moveToNext, 2000);
+            };
+
+            // --- Initial Setup ---
+            const initialize = () => {
+                setPosition(currentIndex, false);
+                startAutoScroll();
+            };
+
+            window.addEventListener('load', initialize);
+            window.addEventListener('resize', () => setPosition(currentIndex, false));
+
+            // Optional: Pause scrolling when the user hovers over the carousel
+            track.addEventListener('mouseenter', () => clearInterval(intervalId));
+            track.addEventListener('mouseleave', startAutoScroll);
+        });
     </script>
 
 
 
 
-<script>
-   // Optional: Add hover effect enhancement
-document.querySelectorAll('.category-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        card.style.transform = 'scale(1.05)';
-        card.querySelector('img').style.opacity = 0.9;
-    });
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'scale(1)';
-        card.querySelector('img').style.opacity = 0.7;
-    });
-});
-</script>
+      <!-- <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.querySelector('.carousel-wrapper');
+            const items = document.querySelectorAll('.carousel-item');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+
+            let activeIndex = 2; 
+
+            function stopAllVideos() {
+                items.forEach(item => {
+                    const video = item.querySelector('video');
+                    video.pause();
+                    video.currentTime = 0; 
+                });
+            }
+
+            function updateCarousel() {
+                stopAllVideos();
+                
+                items.forEach((item, index) => {
+                    let offset = index - activeIndex;
+                    let scaleValue = 1 - Math.abs(offset) * 0.2; // Smaller scale for items further away
+                    let translateValue = offset * 150; // Horizontal shift
+                    
+                    item.style.zIndex = items.length - Math.abs(offset);
+                    item.style.transform = `translateX(${translateValue}px) scale(${scaleValue})`;
+
+                    if (index === activeIndex) {
+                        item.classList.add('active');
+                        item.querySelector('video').play();
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            }
+
+            nextBtn.addEventListener('click', () => {
+                activeIndex = (activeIndex + 1) % items.length;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                activeIndex = (activeIndex - 1 + items.length) % items.length;
+                updateCarousel();
+            });
+
+            updateCarousel();
+        });
+    </script> -->
 
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const carousel = document.getElementById('carousel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
 
+            // Using the video links you provided
+            const videoSources = [
+                'https://cdn.pixabay.com/video/2025/06/03/283431_tiny.mp4',
+                'https://cdn.pixabay.com/video/2025/03/23/266987_tiny.mp4',
+                'https://cdn.pixabay.com/video/2025/04/29/275498_tiny.mp4',
+                'https://cdn.pixabay.com/video/2025/05/01/275983_tiny.mp4',
+                'https://cdn.pixabay.com/video/2023/03/08/153821-806526710_tiny.mp4',
+            ];
 
+            let slides = [];
+            let currentIndex = 0;
+            
+            // Create and append video slides
+            videoSources.forEach((src, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'video-slide position-absolute overflow-hidden';
+                slide.style.width = '240px';
+                slide.style.height = '384px';
+                
+                const video = document.createElement('video');
+                video.src = src;
+                video.muted = true;
+                video.loop = true;
+                video.setAttribute('playsinline', ''); // For iOS compatibility
+                
+                slide.appendChild(video);
 
+                if (index === 1) { // Add V logo to the second slide
+                    const logo = document.createElement('div');
+                    logo.className = 'v-logo position-absolute z-10 d-flex align-items-center justify-content-center fw-bold fs-5 rounded-circle';
+                    logo.textContent = 'V';
+                    slide.appendChild(logo);
+                }
 
+                carousel.appendChild(slide);
+                slides.push({element: slide, video: video});
+            });
 
- <script>
-    const sliders = {
-      top: { index: 0, id: "top-slider" },
-      bottom: { index: 0, id: "bottom-slider" }
-    };
+            function updateCarousel() {
+                slides.forEach((slide, index) => {
+                    slide.video.pause();
+                    slide.video.currentTime = 0;
+                    
+                    const classList = slide.element.classList;
+                    classList.remove('active', 'prev', 'next', 'prev-outer', 'next-outer', 'hide-prev', 'hide-next');
+                    
+                    const pos = (index - currentIndex + slides.length) % slides.length;
 
-    const cardWidth = 200; // card width + margin
-    const visibleCards = 3; // how many visible at once
+                    switch(pos) {
+                        case 0:
+                            classList.add('active');
+                            slide.video.play().catch(error => console.error("Autoplay failed:", error));
+                            break;
+                        case 1:
+                            classList.add('next');
+                            break;
+                        case 2:
+                            classList.add('next-outer');
+                            break;
+                        case slides.length - 1:
+                             classList.add('prev');
+                            break;
+                        case slides.length - 2:
+                             classList.add('prev-outer');
+                            break;
+                        default:
+                            if(index < currentIndex) classList.add('hide-prev');
+                            else classList.add('hide-next');
+                            break;
+                    }
+                });
+            }
 
-    function moveSlide(row, direction) {
-      const sliderInfo = sliders[row];
-      const slider = document.getElementById(sliderInfo.id);
-      const totalCards = slider.querySelectorAll(".product-card").length;
-      const maxIndex = totalCards - visibleCards;
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            });
 
-      sliderInfo.index += direction;
-      if (sliderInfo.index < 0) sliderInfo.index = 0;
-      if (sliderInfo.index > maxIndex) sliderInfo.index = maxIndex;
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
 
-      slider.style.transform = `translateX(${-sliderInfo.index * cardWidth}px)`;
-    }
-  </script>
+            // Initial setup
+            updateCarousel();
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
+
 
 
 @endsection
+
+
+
